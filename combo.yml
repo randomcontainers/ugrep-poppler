@@ -1,0 +1,5 @@
+# Generated from the combos section of randomcontainers/ugrep package.yml by randomcontainers/ci.
+# Do not edit; change package.yml in randomcontainers/ugrep instead.
+name: ugrep-poppler
+owner: ugrep
+with: [poppler]
