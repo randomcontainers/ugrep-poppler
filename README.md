@@ -58,7 +58,16 @@ gh attestation verify oci://ghcr.io/randomcontainers/ugrep-poppler:latest \
   --repo randomcontainers/ugrep-poppler --signer-repo randomcontainers/ci
 ```
 
-Images from `ghcr.io/randomcontainers/ugrep` are built in [randomcontainers/ugrep](https://github.com/randomcontainers/ugrep), so verify them with `--repo randomcontainers/ugrep --signer-repo randomcontainers/ci`.
+Each image also has a keyless cosign signature from the same workflow, for admission controllers that check cosign signatures:
+
+```sh
+cosign verify ghcr.io/randomcontainers/ugrep-poppler:latest \
+  --certificate-identity https://github.com/randomcontainers/ci/.github/workflows/build.yml@refs/tags/v1 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-github-workflow-repository randomcontainers/ugrep-poppler
+```
+
+Images from `ghcr.io/randomcontainers/ugrep` are built in [randomcontainers/ugrep](https://github.com/randomcontainers/ugrep), so name that repository in `--repo` and `--certificate-github-workflow-repository`.
 
 ## Updates
 
