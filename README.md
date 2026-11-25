@@ -58,7 +58,7 @@ gh attestation verify oci://ghcr.io/randomcontainers/ugrep-poppler:latest \
   --repo randomcontainers/ugrep-poppler --signer-repo randomcontainers/ci
 ```
 
-Each image also has a keyless cosign signature from the same workflow, for admission controllers that check cosign signatures:
+Images published since November 2026 also have a keyless cosign signature from the same workflow, for admission controllers that check cosign signatures. Tags last built before then have only the attestation.
 
 ```sh
 cosign verify ghcr.io/randomcontainers/ugrep-poppler:latest \
@@ -67,7 +67,7 @@ cosign verify ghcr.io/randomcontainers/ugrep-poppler:latest \
   --certificate-github-workflow-repository randomcontainers/ugrep-poppler
 ```
 
-Images from `ghcr.io/randomcontainers/ugrep` are built in [randomcontainers/ugrep](https://github.com/randomcontainers/ugrep), so name that repository in `--repo` and `--certificate-github-workflow-repository`.
+Images from `ghcr.io/randomcontainers/ugrep` are built in [randomcontainers/ugrep](https://github.com/randomcontainers/ugrep), so use `randomcontainers/ugrep` in `--repo` and `--certificate-github-workflow-repository`.
 
 ## Updates
 
